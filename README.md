@@ -26,3 +26,8 @@
   sudo apt-get update && sudo apt-get install -y ansible
 
   ansible-galaxy collection install community.docker
+
+
+# Test Ansible rach to both containers
+
+  ansible -i inventory.ini all -m ping
