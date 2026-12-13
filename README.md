@@ -31,3 +31,23 @@
 # Test Ansible rach to both containers
 
   ansible -i inventory.ini all -m ping
+
+    This should output the following.
+    
+    "
+      ubuntu-py1 | SUCCESS => {
+          "ansible_facts": {
+              "discovered_interpreter_python": "/usr/bin/python3"
+          },
+          "changed": false,
+          "ping": "pong"
+      }
+      ubuntu-py2 | SUCCESS => {
+          "ansible_facts": {
+              "discovered_interpreter_python": "/usr/bin/python3"
+          },
+          "changed": false,
+          "ping": "pong"
+      }
+
+    "
