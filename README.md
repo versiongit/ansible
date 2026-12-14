@@ -1,56 +1,80 @@
-# ansible
+# Ansible
 
-## building two ubuntu images with python3
+## Building two Ubuntu images with Python 3
 
-  docker build -t ubuntu-py1 .
+```bash
+docker build -t ubuntu-py1 .
+docker build -t ubuntu-py2 .
+```
 
-  docker build -t ubuntu-py2 .
+## Running the two containers in the background
 
-## then running the two containers in background
+```bash
+docker run -dit --name ubuntu-py1 ubuntu-py1
+docker run -dit --name ubuntu-py2 ubuntu-py2
+```
 
-  docker run -dit --name ubuntu-py1 ubuntu-py1
-  
-  docker run -dit --name ubuntu-py2 ubuntu-py2
+## Verify both containers are running
 
-# Verify both containers are running
+```bash
+docker ps
+```
 
-  docker ps
+or:
 
-  or
+```bash
+docker ps -a
+```
 
-  docker ps -a
+## Installing Ansible in Codespace with `community.docker` collection
 
+```bash
+sudo apt-get update && sudo apt-get install -y ansible
+ansible-galaxy collection install community.docker
+```
 
-# Installing Ansible in Codespace with community.docker collection
-  
-  sudo apt-get update && sudo apt-get install -y ansible
+## Fix GitHub Codespaces folder permissions
 
-  ansible-galaxy collection install community.docker
+Run `chmod 755 .` so anyone cloning the repo in GitHub Codespaces does not hit the world-writable warning (which causes Ansible to ignore `ansible.cfg`):
 
+```bash
+chmod 755 .
+```
 
-# Test Ansible connecitivity to both containers
+## Test Ansible connectivity to both containers
 
-  ansible all -m ping
+```bash
+ansible all -m ping
+```
 
-    This should output the following.
+This should output the following:
 
-    "
-      ubuntu-py1 | SUCCESS => {
-          "ansible_facts": {
-              "discovered_interpreter_python": "/usr/bin/python3"
-          },
-          "changed": false,
-          "ping": "pong"
-      }
-      ubuntu-py2 | SUCCESS => {
-          "ansible_facts": {
-              "discovered_interpreter_python": "/usr/bin/python3"
-          },
-          "changed": false,
-          "ping": "pong"
-      }
+```text
+ubuntu-py1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+ubuntu-py2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
 
-    "
+## Run the playbook to install PHP
 
-## Added the chmod 755 . fix so anyone cloning the repo in GitHub Codespaces does not the word-writable warning.
+```bash
+ansible-playbook playbooks/install-php.yml
+```
 
+Verify PHP is installed in both containers:
+
+```bash
+docker exec ubuntu-py1 php -v
+docker exec ubuntu-py2 php -v
+```
