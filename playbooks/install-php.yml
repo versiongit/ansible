@@ -1,0 +1,20 @@
+- name: Install PHP on Ubuntu containers
+  hosts: ubuntu_containers
+
+  tasks:
+    - name: Update apt cache and install PHP
+      ansible.builtin.apt:
+        name:
+          - php
+          - php-cli
+        state: present
+        update_cache: true
+
+    - name: Check PHP version
+      ansible.builtin.command: php -v
+      register: php_output
+      changed_when: false
+
+    - name: Print PHP version
+      ansible.builtin.debug:
+        var: php_output.stdout_lines
