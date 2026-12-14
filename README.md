@@ -1,6 +1,6 @@
 # ansible
 
-## building to ubuntu images with python3
+## building two ubuntu images with python3
 
   docker build -t ubuntu-py1 .
 
@@ -18,7 +18,7 @@
 
   or
 
-  docker ps --all
+  docker ps -a
 
 
 # Installing Ansible in Codespace with community.docker collection
@@ -28,12 +28,12 @@
   ansible-galaxy collection install community.docker
 
 
-# Test Ansible rach to both containers
+# Test Ansible connecitivity to both containers
 
-  ansible -i inventory.ini all -m ping
+  ansible all -m ping
 
     This should output the following.
-    
+
     "
       ubuntu-py1 | SUCCESS => {
           "ansible_facts": {
@@ -51,3 +51,6 @@
       }
 
     "
+
+## Added the chmod 755 . fix so anyone cloning the repo in GitHub Codespaces does not the word-writable warning.
+
