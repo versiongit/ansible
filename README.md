@@ -1,17 +1,9 @@
 # Ansible
 
-## Building two Ubuntu images with Python 3
+## Build and start both Ubuntu containers with Docker Compose
 
 ```bash
-docker build -t ubuntu-py1 .
-docker build -t ubuntu-py2 .
-```
-
-## Running the two containers in the background
-
-```bash
-docker run -dit --name ubuntu-py1 ubuntu-py1
-docker run -dit --name ubuntu-py2 ubuntu-py2
+docker compose up -d
 ```
 
 ## Verify both containers are running
@@ -77,4 +69,10 @@ Verify PHP is installed in both containers:
 ```bash
 docker exec ubuntu-py1 php -v
 docker exec ubuntu-py2 php -v
+```
+
+## Stop and remove both containers (Cleanup)
+
+```bash
+docker compose down
 ```

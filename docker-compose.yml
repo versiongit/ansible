@@ -1,0 +1,12 @@
+services:
+  ubuntu-py1:
+    build: .
+    container_name: ubuntu-py1
+    stdin_open: true   # same as -i
+    tty: true          # same as -t
+
+  ubuntu-py2:
+    build: .
+    container_name: ubuntu-py2
+    stdin_open: true
+    tty: true
